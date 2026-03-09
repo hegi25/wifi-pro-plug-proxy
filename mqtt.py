@@ -19,7 +19,7 @@ def on_disconnect(client, userdata, flags):
 
 def start_mqtt():
     # Start up the server to expose the metrics.
-    mqtt_client = mqtt.Client(socket.gethostname())
+    mqtt_client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION1, socket.gethostname())
     mqtt_client.on_connect = on_connect
     mqtt_client.on_disconnect = on_disconnect
     #mqtt_client.on_message = on_message
